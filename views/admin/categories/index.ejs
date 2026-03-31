@@ -1,0 +1,67 @@
+<div class="d-flex justify-content-between align-items-center mb-5">
+    <div>
+        <h2 class="fw-bold text-white mb-1"><i class="fas fa-layer-group me-3 text-primary"></i>Catalog Categories</h2>
+        <p class="text-secondary small">Organize your products into logical groups.</p>
+    </div>
+    <a href="/admin/categories/create" class="btn btn-primary px-4 rounded-pill shadow-indigo-glow"><i class="fas fa-plus me-2"></i> New Category</a>
+</div>
+
+<div class="card overflow-hidden border-white-5 p-0 bg-glass">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="bg-darker">
+                <tr>
+                    <th class="ps-4 py-4 text-secondary text-uppercase small fw-bold">Sl. No</th>
+                    <th class="py-4 text-secondary text-uppercase small fw-bold">Category Details</th>
+                    <th class="py-4 text-secondary text-uppercase small fw-bold">Status</th>
+                    <th class="py-4 text-secondary text-uppercase small fw-bold text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="border-top-0">
+                <% if (categories.length > 0) { %>
+                    <% categories.forEach(function(category, index) { %>
+                    <tr class="transition-row">
+                        <td class="ps-4 py-4 text-secondary fw-bold opacity-75"><%= index + 1 %></td>
+                        <td class="py-4">
+                            <div class="fw-bold text-white mb-1 fs-5"><%= category.name %></div>
+                            <div class="text-secondary small tracking-widest opacity-50"><%= category.slug.toUpperCase() %></div>
+                        </td>
+                        <td class="py-4">
+                            <span class="badge bg-success-subtle text-primary border-primary-subtle">ACTIVE</span>
+                        </td>
+                        <td class="py-4 text-center">
+                            <div class="d-flex gap-3 justify-content-center">
+                                <a href="/admin/categories/edit/<%= category._id %>" class="action-btn text-primary" title="Edit Catalog Item"><i class="fas fa-pen-to-square"></i></a>
+                                <a href="javascript:void(0)" class="action-btn text-accent" onclick="confirmDelete('/admin/categories/delete/<%= category._id %>', 'This will mark the category as inactive and may affect product listings.')" title="Remove Category"><i class="fas fa-trash-can"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                    <% }); %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="4" class="text-center py-5">
+                            <div class="opacity-25 mb-3"><i class="fas fa-layer-group fa-3x"></i></div>
+                            <h5 class="text-secondary opacity-75">No categories found</h5>
+                        </td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .bg-glass { background: rgba(30, 41, 59, 0.4) !important; backdrop-filter: blur(20px); }
+    .bg-darker { background: rgba(15, 23, 42, 0.4); }
+    .transition-row:hover { background: rgba(255, 255, 255, 0.02); }
+    .action-btn {
+        width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+        background: rgba(129, 140, 248, 0.05); transition: 0.3s; text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .action-btn:hover { background: rgba(129, 140, 248, 0.15); transform: translateY(-2px); border-color: var(--primary); box-shadow: 0 5px 15px -5px rgba(129, 140, 248, 0.4); }
+    .bg-success-subtle { background: rgba(129, 140, 248, 0.1) !important; padding: 0.6rem 1.2rem; }
+    .border-primary-subtle { border-color: rgba(129, 140, 248, 0.2) !important; }
+    .shadow-indigo-glow { box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.4); }
+    .border-white-5 { border-color: rgba(255, 255, 255, 0.05) !important; }
+    .tracking-widest { letter-spacing: 0.1em; }
+</style>

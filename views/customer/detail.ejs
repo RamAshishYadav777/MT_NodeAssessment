@@ -1,0 +1,60 @@
+<nav aria-label="breadcrumb" class="mb-5">
+    <ol class="breadcrumb bg-dark-glass p-3 px-4 rounded-pill border-white-5 shadow-sm d-inline-flex list-unstyled">
+        <li class="breadcrumb-item"><a href="/" class="text-secondary text-decoration-none fw-bold hover-primary">Home</a></li>
+        <li class="breadcrumb-item active text-white fw-bold opacity-75" aria-current="page"><%= product.name %></li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-xl-10">
+        <div class="card overflow-hidden border-white-5 p-0 bg-glass shadow-2xl">
+            <div class="row g-0">
+                <div class="col-lg-5 p-4 bg-dark-glass">
+                    <div class="w-100 rounded-4 overflow-hidden shadow-indigo image-frame" style="aspect-ratio: 1/1;">
+                        <img src="/uploads/<%= product.image %>" 
+                             class="w-100 h-100" 
+                             alt="<%= product.name %>" 
+                             style="object-fit: cover;"
+                             onerror="this.src='https://placehold.co/600x600/1e293b/818cf8?text=ProductHub'">
+                    </div>
+                </div>
+                <div class="col-lg-7 p-5 d-flex flex-column">
+                    <div class="mb-auto">
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="badge bg-primary-subtle text-primary border-primary-subtle px-3 py-2 rounded-pill small fw-bold text-uppercase tracking-wider">
+                                <i class="fas fa-tag me-2"></i><%= product.category.name %>
+                            </span>
+                        </div>
+                        <h1 class="display-5 fw-bold text-white mb-3 tracking-tight"><%= product.name %></h1>
+                        <div class="separator-indigo mb-4"></div>
+                        <p class="text-secondary fs-5 lh-lg mb-5 opacity-75">
+                            <%= product.description %>
+                        </p>
+                    </div>
+                    
+                    <div class="pt-4 border-top border-white-10">
+                        <a href="/" class="btn btn-primary btn-lg px-5 py-3 rounded-pill shadow-indigo transition-all">
+                            <i class="fas fa-arrow-left-long me-2"></i>Back to Showcase
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-dark-glass { background: rgba(15, 23, 42, 0.4); }
+    .bg-glass { background: rgba(30, 41, 59, 0.5) !important; backdrop-filter: blur(20px); }
+    .bg-primary-subtle { background: rgba(129, 140, 248, 0.1) !important; }
+    .border-primary-subtle { border: 1px solid rgba(129, 140, 248, 0.2) !important; }
+    .border-white-5 { border-color: rgba(255, 255, 255, 0.05) !important; }
+    .border-white-10 { border-color: rgba(255, 255, 255, 0.1) !important; }
+    .shadow-indigo { box-shadow: 0 15px 30px -10px rgba(129, 140, 248, 0.4); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6); }
+    .image-frame { border: 1px solid rgba(255, 255, 255, 0.05); }
+    .separator-indigo { width: 60px; height: 4px; background: var(--primary); border-radius: 2px; }
+    .hover-primary:hover { color: var(--primary) !important; }
+    .tracking-wider { letter-spacing: 0.1em; }
+    .tracking-tight { letter-spacing: -0.02em; }
+</style>

@@ -1,0 +1,86 @@
+<div class="d-flex justify-content-between align-items-center mb-5">
+    <div>
+        <h2 class="fw-bold text-white mb-1"><i class="fas fa-cubes me-3 text-primary"></i>Product Inventory</h2>
+        <p class="text-secondary small">Manage and monitor your catalog from here.</p>
+    </div>
+    <div class="d-flex gap-3">
+        <a href="/admin/products/trash" class="btn btn-outline-secondary rounded-pill px-4 border-white-10"><i class="fas fa-trash-can me-2"></i> View Trash</a>
+        <a href="/admin/products/create" class="btn btn-primary rounded-pill px-4 shadow-indigo-glow"><i class="fas fa-plus me-2"></i> Add Product</a>
+    </div>
+</div>
+
+<div class="card overflow-hidden border-white-5 p-0 bg-glass shadow-2xl">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="bg-darker">
+                <tr>
+                    <th class="ps-4 py-4 text-secondary text-uppercase small fw-bold">Item Identity</th>
+                    <th class="py-4 text-secondary text-uppercase small fw-bold">Categorization</th>
+                    <th class="py-4 text-secondary text-uppercase small fw-bold text-center">Management</th>
+                </tr>
+            </thead>
+            <tbody class="border-top-0">
+                <% if (products.length > 0) { %>
+                    <% products.forEach(function(product) { %>
+                    <tr class="transition-row">
+                        <td class="ps-4 py-4">
+                            <div class="d-flex align-items-center">
+                                <div class="position-relative me-3">
+                                    <div class="img-container">
+                                        <img src="/uploads/<%= product.image %>" 
+                                             alt="<%= product.name %>" 
+                                             class="rounded-3" 
+                                             style="width: 56px; height: 56px; object-fit: cover;"
+                                             onerror="this.src='https://placehold.co/100x100/1e293b/818cf8?text=Hub'">
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="fw-bold text-white mb-0"><%= product.name %></div>
+                                    <span class="text-secondary opacity-50 x-small tracking-widest text-uppercase"><%= product._id.toString().substring(18) %></span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-4">
+                            <span class="badge bg-indigo-glass text-primary border-primary-subtle px-3 py-2"><%= product.category ? product.category.name.toUpperCase() : 'NO CAT' %></span>
+                            <div class="mt-2 x-small text-muted opacity-50"><i class="fas fa-clock fs-xs me-1"></i>Last activity captured recently</div>
+                        </td>
+                        <td class="py-4 text-center">
+                            <div class="d-flex gap-3 justify-content-center">
+                                <a href="/admin/products/edit/<%= product._id %>" class="action-btn text-primary" title="Modify Details"><i class="fas fa-pen-to-square"></i></a>
+                                <a href="javascript:void(0)" class="action-btn text-accent" onclick="confirmDelete('/admin/products/delete/<%= product._id %>', 'Moving this item to trash will remove it from the customer portal.')" title="Move to Trash"><i class="fas fa-trash-can"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                    <% }); %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="3" class="text-center py-5">
+                            <div class="opacity-25 mb-3"><i class="fas fa-box-open fa-3x text-secondary"></i></div>
+                            <h5 class="text-secondary opacity-75">Your inventory is empty</h5>
+                        </td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .bg-glass { background: rgba(30, 41, 59, 0.4) !important; backdrop-filter: blur(20px); }
+    .bg-darker { background: rgba(15, 23, 42, 0.4); }
+    .transition-row:hover { background: rgba(255, 255, 255, 0.02); }
+    .action-btn {
+        width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+        background: rgba(129, 140, 248, 0.05); transition: 0.3s; text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .action-btn:hover { background: rgba(129, 140, 248, 0.15); transform: translateY(-2px); border-color: var(--primary); box-shadow: 0 5px 15px -5px rgba(129, 140, 248, 0.4); }
+    .img-container { padding: 3px; background: rgba(129, 140, 248, 0.1); border-radius: 14px; border: 1px solid rgba(129, 140, 248, 0.2); }
+    .bg-indigo-glass { background: rgba(129, 140, 248, 0.1) !important; }
+    .border-primary-subtle { border-color: rgba(129, 140, 248, 0.15) !important; }
+    .shadow-indigo-glow { box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.4); }
+    .border-white-5 { border-color: rgba(255, 255, 255, 0.05) !important; }
+    .border-white-10 { border-color: rgba(255, 255, 255, 0.1) !important; }
+    .x-small { font-size: 0.65rem; }
+    .tracking-widest { letter-spacing: 0.1em; }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+</style>

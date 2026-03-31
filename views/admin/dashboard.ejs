@@ -1,0 +1,85 @@
+<div class="mb-5">
+    <h3 class="fw-bold text-white mb-2"><i class="fas fa-rocket me-3 text-primary"></i>Store Dashboard</h3>
+    <p class="text-secondary opacity-75 fs-5">Overview of your products and categories.</p>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 border-white-5 p-4 bg-primary-glass shadow-indigo">
+            <div class="d-flex align-items-center mb-4">
+                <div class="bg-primary-glow rounded-circle p-3 me-3">
+                    <i class="fas fa-cubes text-white fa-2x"></i>
+                </div>
+                <div>
+                    <p class="text-white opacity-50 mb-0 fw-bold small text-uppercase tracking-wider">Total Inventory</p>
+                    <h2 class="text-white fw-bold mb-0"><%= totalProducts %></h2>
+                </div>
+            </div>
+            <div class="mt-auto pt-3 border-top border-white-10">
+                <a href="/admin/products" class="text-white text-decoration-none small fw-bold hover-lift d-inline-block">Manage Products <i class="fas fa-arrow-right-long ms-2"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 border-white-5 p-4 bg-dark-glass shadow-lg">
+            <div class="d-flex align-items-center mb-4">
+                <div class="bg-white-5 rounded-circle p-3 me-3">
+                    <i class="fas fa-layer-group text-primary fa-2x"></i>
+                </div>
+                <div>
+                    <p class="text-secondary mb-0 fw-bold small text-uppercase tracking-wider">Active Collections</p>
+                    <h2 class="text-white fw-bold mb-0"><%= totalCategories %></h2>
+                </div>
+            </div>
+            <div class="mt-auto pt-3 border-top border-white-10">
+                <a href="/admin/categories" class="text-secondary text-decoration-none small fw-bold hover-lift d-inline-block">View Categories <i class="fas fa-arrow-right-long ms-2"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12 col-lg-4">
+        <div class="card h-100 border-white-5 p-4 bg-dark-glass">
+            <h6 class="fw-bold text-white mb-4 x-small text-uppercase tracking-widest opacity-50">Quick Actions</h6>
+            <div class="d-grid gap-3">
+                <a href="/admin/products/create" class="btn btn-primary text-start px-4 py-3 rounded-4 shadow-indigo-glow">
+                    <i class="fas fa-circle-plus me-2"></i>New Product
+                </a>
+                <a href="/admin/categories/create" class="btn btn-outline-secondary text-start px-4 py-3 rounded-4 border-white-10 text-white">
+                    <i class="fas fa-folder-plus me-2"></i>New Category
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-white-5 shadow-2xl overflow-hidden bg-glass-deep">
+    <div class="card-body p-0">
+        <div class="row align-items-center g-0">
+            <div class="col-md-8 p-5">
+                <h2 class="fw-bold text-white mb-3">Add a new product?</h2>
+                <p class="text-secondary mb-4 fs-5 opacity-75">Add details and images to your new product listing to show customers.</p>
+                <a href="/admin/products/create" class="btn btn-primary btn-lg px-5 py-3 rounded-pill shadow-indigo">Add Product Now</a>
+            </div>
+            <div class="col-md-4 d-none d-md-block text-center p-5 bg-white-5">
+                <i class="fas fa-bolt-lightning text-primary fa-8x opacity-25"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-primary-glass { background: rgba(129, 140, 248, 0.1) !important; border: 1px solid rgba(129, 140, 248, 0.2) !important; }
+    .bg-dark-glass { background: rgba(30, 41, 59, 0.4) !important; }
+    .bg-glass-deep { background: rgba(30, 41, 59, 0.6) !important; backdrop-filter: blur(25px); }
+    .bg-primary-glow { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); box-shadow: 0 0 20px rgba(129, 140, 248, 0.3); }
+    .bg-white-5 { background: rgba(255, 255, 255, 0.05); }
+    .border-white-5 { border-color: rgba(255, 255, 255, 0.05) !important; }
+    .border-white-10 { border-color: rgba(255, 255, 255, 0.1) !important; }
+    .shadow-indigo { box-shadow: 0 15px 30px -10px rgba(129, 140, 248, 0.4); }
+    .shadow-indigo-glow { box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.4); }
+    .hover-lift { transition: transform 0.3s ease; }
+    .hover-lift:hover { transform: translateX(8px); color: var(--primary) !important; }
+    .tracking-wider { letter-spacing: 0.1em; }
+    .tracking-widest { letter-spacing: 0.2em; }
+    .x-small { font-size: 0.65rem; }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+</style>

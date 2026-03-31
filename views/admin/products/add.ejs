@@ -1,0 +1,83 @@
+<div class="row justify-content-center py-5">
+    <div class="col-xl-9">
+        <div class="card border-white-5 shadow-2xl bg-glass-deep overflow-hidden" style="border-radius: 30px;">
+            <div class="card-body p-0">
+                <div class="row g-0">
+                    <div class="col-lg-5 d-none d-lg-flex align-items-center justify-content-center p-5 text-center bg-primary-glass" style="border-right: 1px solid rgba(255, 255, 255, 0.05);">
+                        <div>
+                            <div class="mb-4"><i class="fas fa-box-open fa-5x text-primary shadow-glow"></i></div>
+                            <h2 class="fw-bold text-white mb-3">Product Inventory</h2>
+                            <p class="text-secondary opacity-75 fs-5">Add details and images to your new product listing.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-7 p-5">
+                        <div class="d-flex justify-content-between align-items-center mb-5">
+                            <h4 class="fw-bold text-white mb-0">New Product</h4>
+                            <a href="/admin/products" class="btn-close-glass"><i class="fas fa-times"></i></a>
+                        </div>
+                        
+                        <form action="/admin/products/save" method="POST" enctype="multipart/form-data">
+                            <div class="mb-4">
+                                <label class="label-glass mb-2">Product Title</label>
+                                <input type="text" class="form-control glass-input" name="name" placeholder="e.g. Premium Leather Jacket" required>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="label-glass mb-2">Category Assignment</label>
+                                <select class="form-select glass-input" name="category" required>
+                                    <option value="" selected disabled>Select a category</option>
+                                    <% categories.forEach(function(category) { %>
+                                        <option value="<%= category._id %>"><%= category.name %></option>
+                                    <% }); %>
+                                </select>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="label-glass mb-2">Description</label>
+                                <textarea class="form-control glass-input" name="description" rows="4" placeholder="Describe the item's features..." required></textarea>
+                            </div>
+
+                            <div class="mb-5">
+                                <label class="label-glass mb-2">Asset Upload</label>
+                                <div class="file-drop-glass p-4 text-center">
+                                    <i class="fas fa-image fa-2x mb-2 text-primary"></i>
+                                    <p class="small text-secondary mb-2">Select product image</p>
+                                    <input type="file" class="form-control form-control-sm border-0 bg-transparent text-secondary" name="image" accept="image/*" required>
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-3">
+                                <button type="submit" class="btn btn-primary btn-lg shadow-indigo py-3 rounded-4 fw-bold">PUBLISH ITEM</button>
+                                <a href="/admin/products" class="btn btn-outline-secondary btn-lg py-3 rounded-4 border-white-10 text-white">CANCEL</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-glass-deep { background: rgba(30, 41, 59, 0.6) !important; backdrop-filter: blur(25px); }
+    .bg-primary-glass { background: rgba(129, 140, 248, 0.05); }
+    .glass-input {
+        background: rgba(15, 23, 42, 0.5) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        color: #fff !important;
+        padding: 0.85rem 1.25rem;
+        border-radius: 14px;
+        transition: all 0.3s ease;
+    }
+    .glass-input:focus { border-color: var(--primary) !important; box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.1) !important; }
+    .label-glass { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: #94a3b8; }
+    .file-drop-glass { background: rgba(15, 23, 42, 0.3); border: 2px dashed rgba(255, 255, 255, 0.1); border-radius: 18px; transition: 0.3s; }
+    .file-drop-glass:hover { border-color: var(--primary); background: rgba(129, 140, 248, 0.05); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+    .shadow-indigo { box-shadow: 0 15px 30px -10px rgba(129, 140, 248, 0.4); }
+    .shadow-glow { filter: drop-shadow(0 0 15px rgba(129, 140, 248, 0.4)); }
+    .btn-close-glass { color: #64748b; font-size: 1.2rem; transition: 0.3s; }
+    .btn-close-glass:hover { color: #fff; transform: rotate(90deg); }
+    .border-white-5 { border-color: rgba(255, 255, 255, 0.05) !important; }
+    .border-white-10 { border-color: rgba(255, 255, 255, 0.1) !important; }
+</style>
